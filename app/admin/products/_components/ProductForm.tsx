@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import { uploadImage } from "@/lib/uploadImage";
 import { useRouter } from "next/navigation";
 
 interface Variant {
@@ -124,13 +125,9 @@ export default function ProductForm({ initialData, mode }: ProductFormProps) {
     setUploading(true);
     setError(null);
     try {
-      const fd = new FormData();
-      fd.append("image", file);
-      const res = await fetch("/api/admin/products/upload", { method: "POST", body: fd });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Upload failed");
-      setForm((f) => ({ ...f, image: data.url }));
-      setImagePreview(data.url);
+      const url = await uploadImage(file, "/api/admin/products/upload");
+      setForm((f) => ({ ...f, image: url }));
+      setImagePreview(url);
     } catch (e: any) {
       setError(e.message);
     } finally {
