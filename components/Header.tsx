@@ -133,12 +133,12 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4 border-b border-amber-900/30">
         {/* Logo / Brand */}
         <Link href="/" className="flex items-center gap-3.5 group">
-          <div className="relative h-10 w-10 sm:h-11 sm:w-11 transition-transform duration-300 group-hover:scale-105">
+          <div className="relative h-12 w-10 sm:h-14 sm:w-12 transition-transform duration-300 group-hover:scale-105">
             <Image
-              src="/logo.jpeg"
+              src="/logo.png"
               alt="UK Timber & Fencing Company Logo"
               fill
-              className="object-contain rounded-sm"
+              className="object-contain"
               priority
             />
           </div>
@@ -302,8 +302,8 @@ export default function Header() {
             {/* Mobile Drawer Header */}
             <div className="p-4 border-b border-amber-900/50 flex items-center justify-between bg-[#150d08]">
               <div className="flex items-center gap-2.5">
-                <div className="relative h-7 w-7">
-                  <Image src="/logo.jpeg" alt="UK Timber & Fencing Company" fill sizes="48px" className="object-contain rounded-xs" />
+                <div className="relative h-10 w-8">
+                  <Image src="/logo.png" alt="UK Timber & Fencing Company" fill sizes="48px" className="object-contain" />
                 </div>
                 <span
                   className="font-black text-lg text-white uppercase tracking-tight"

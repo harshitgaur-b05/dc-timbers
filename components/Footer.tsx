@@ -44,8 +44,8 @@ export default function Footer() {
         {/* Col 1 — Logo + description */}
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
-            <div className="relative h-9 w-9">
-              <Image src="/logo.jpeg" alt="DCtimbers Logo" fill sizes="36px" className="object-contain rounded-xs" />
+            <div className="relative h-12 w-10">
+              <Image src="/logo.png" alt="UK Timber & Fencing Company Logo" fill sizes="40px" className="object-contain " />
             </div>
             <span
               className="text-2xl font-black uppercase tracking-tight"

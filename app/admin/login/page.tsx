@@ -49,12 +49,12 @@ export default function AdminLoginPage() {
       >
         {/* Brand / Logo */}
         <div className="flex flex-col items-center text-center mb-8">
-          <div className="relative h-14 w-14 mb-3">
+          <div className="relative h-20 w-16 mb-3">
             <Image
-              src="/logo.jpeg"
-              alt="DCtimbers Logo"
+              src="/logo.png"
+              alt="UK Timber & Fencing Company Logo"
               fill
-              className="object-contain rounded-md"
+              className="object-contain"
             />
           </div>
           <span
