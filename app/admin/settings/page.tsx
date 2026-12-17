@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import { uploadImage } from "@/lib/uploadImage";
 
 export default function SiteSettingsPage() {
   const [heroBannerImage, setHeroBannerImage] = useState("");
@@ -35,13 +36,7 @@ export default function SiteSettingsPage() {
     setUploading(true);
     setError(null);
     try {
-      const fd = new FormData();
-      fd.append("image", file);
-      fd.append("folder", "dctimbers/settings");
-      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Upload failed");
-      setHeroBannerImage(data.url);
+      setHeroBannerImage(await uploadImage(file, "/api/admin/upload", { folder: "dctimbers/settings" }));
     } catch (e: any) {
       setError(e.message);
     } finally {
@@ -142,7 +137,8 @@ export default function SiteSettingsPage() {
                 </button>
               )}
             </div>
-            <p className="text-xs text-stone-400 mt-2">Recommended size: 1920x1080 (JPG, WEBP). Will be cropped automatically to fit.</p>
+            <p className="text-xs text-amber-700 mt-2 font-bold">After uploading, click &quot;Save Settings&quot; below to publish the banner.</p>
+            <p className="text-xs text-stone-400 mt-1">Recommended size: 1920x1080 (JPG, WEBP). Will be cropped automatically to fit.</p>
           </div>
         </div>
       </div>
