@@ -3,7 +3,7 @@ import EnquiryForm from "@/components/EnquiryForm";
 
 export const metadata: Metadata = {
   title: "Contact Us & Request a Quote | DCtimbers",
-  description: "Contact our timber depots in Woodford Halse, Marton, and Warwick. Phone numbers, addresses, opening hours, and direct quote request form.",
+  description: "Contact UK Timber & Fencing Company in Long Buckby, NN6 7QJ. Phone, WhatsApp, address and direct quote request form.",
 };
 
 const depots = [
@@ -13,27 +13,6 @@ const depots = [
     phone: "+44 7593 817869",
     email: "",
     map: "https://maps.google.com/?q=Long+Buckby+NN6+7QJ+England",
-  },
-  {
-    name: "Woodford Halse Depot",
-    address: "Old Station Yard, Station Rd, Woodford Halse, Northamptonshire, NN11 3RB",
-    phone: "01327 262124",
-    email: "sales@dctimbers.co.uk",
-    map: "https://maps.google.com/?q=Old+Station+Yard+Station+Rd+Woodford+Halse+Northamptonshire+NN11+3RB",
-  },
-  {
-    name: "Marton Depot",
-    address: "The Old Garage, Coventry Rd, Marton, Warwickshire, CV23 9RH",
-    phone: "01926 633739",
-    email: "marton@dctimbers.co.uk",
-    map: "https://maps.google.com/?q=The+Old+Garage+Coventry+Rd+Marton+Warwickshire+CV23+9RH",
-  },
-  {
-    name: "Warwick Depot",
-    address: "Unit 1, Park Farm, Banbury Road, Warwick, CV34 6ST",
-    phone: "01926 353199",
-    email: "warwick@dctimbers.co.uk",
-    map: "https://maps.google.com/?q=Unit+1+Park+Farm+Banbury+Road+Warwick+CV34+6ST",
   },
 ];
 
@@ -45,15 +24,15 @@ export default function ContactPage() {
           className="text-5xl font-black uppercase mb-3"
           style={{ fontFamily: "var(--font-headline)", color: "var(--color-primary)" }}
         >
-          Contact &amp; Depot Network
+          Contact Us
         </h1>
         <p className="text-base opacity-80" style={{ color: "var(--color-on-surface-variant)" }}>
-          Reach out to your local DCtimbers yard or submit a quote request online.
+          Reach out to UK Timber & Fencing Company or submit a quote request online.
         </p>
       </div>
 
-      {/* 3 Depot Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+      {/* Contact card */}
+      <div className="grid grid-cols-1 max-w-md gap-6 mb-16">
         {depots.map((d) => (
           <div
             key={d.name}

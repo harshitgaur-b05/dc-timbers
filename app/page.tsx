@@ -10,7 +10,7 @@ import { cloudinaryOptimize } from "@/lib/cloudinaryUrl";
 export const metadata: Metadata = {
   title: "DCtimbers | Premium Timber, Gates, Fencing & Decking Merchant",
   description:
-    "DCtimbers supplies premium fencing, bespoke gates, decking and structural timber to trade and public across the Midlands. Three depots: Woodford Halse, Marton, Warwick.",
+    "DCtimbers supplies premium fencing, bespoke gates, decking and structural timber to trade and public across the Midlands. Based in Long Buckby, Northamptonshire.",
 };
 
 const trustItems = [
@@ -69,54 +69,20 @@ const whyFeatures = [
 
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "DCtimbers",
+  "@type": "LocalBusiness",
+  name: "UK Timber & Fencing Company",
   url: "https://www.dctimbers.co.uk",
-  department: [
-    {
-      "@type": "LocalBusiness",
-      name: "DCtimbers — Woodford Halse",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Old Station Yard, Station Rd",
-        addressLocality: "Woodford Halse",
-        addressRegion: "Northamptonshire",
-        postalCode: "NN11 3RB",
-        addressCountry: "GB",
-      },
-      telephone: "+441327262124",
-      email: "sales@dctimbers.co.uk",
-    },
-    {
-      "@type": "LocalBusiness",
-      name: "DCtimbers — Marton",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "The Old Garage, Coventry Rd",
-        addressLocality: "Marton",
-        addressRegion: "Warwickshire",
-        postalCode: "CV23 9RH",
-        addressCountry: "GB",
-      },
-      telephone: "+441926633739",
-      email: "marton@dctimbers.co.uk",
-    },
-    {
-      "@type": "LocalBusiness",
-      name: "DCtimbers — Warwick",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Unit 1, Park Farm, Banbury Road",
-        addressLocality: "Warwick",
-        addressRegion: "Warwickshire",
-        postalCode: "CV34 6ST",
-        addressCountry: "GB",
-      },
-      telephone: "+441926353199",
-      email: "warwick@dctimbers.co.uk",
-    },
-  ],
+  telephone: "+447593817869",
+  email: "sales@dctimbers.co.uk",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Long Buckby",
+    addressRegion: "Northamptonshire",
+    postalCode: "NN6 7QJ",
+    addressCountry: "GB",
+  },
 };
+
 
 export default async function HomePage() {
   let heroImage = "";
@@ -217,7 +183,7 @@ export default async function HomePage() {
               style={{ color: "var(--color-on-surface-variant)" }}
             >
               Supplying trade and public customers with high-quality fencing,
-              gates, and decking across Woodford Halse, Marton, and Warwick.
+              gates, and decking from Long Buckby and across the Midlands.
               Get a quote today from your local timber specialists.
             </p>
 
@@ -596,11 +562,11 @@ export default async function HomePage() {
                     call
                   </span>
                   <a
-                    href="tel:01327262124"
+                    href="tel:+447593817869"
                     className="font-bold hover:underline"
                     style={{ fontFamily: "var(--font-headline)" }}
                   >
-                    01327 262124 (Woodford Halse)
+                    +44 7593 817869
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
@@ -611,7 +577,7 @@ export default async function HomePage() {
                     location_on
                   </span>
                   <span className="text-sm opacity-80">
-                    3 depots across Northamptonshire &amp; Warwickshire
+                    Long Buckby, NN6 7QJ, England
                   </span>
                 </div>
               </div>

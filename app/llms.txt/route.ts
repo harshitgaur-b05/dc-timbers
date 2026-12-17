@@ -17,9 +17,9 @@ export async function GET() {
     console.error("[llms.txt] DB error:", e);
   }
 
-  const body = `# DCtimbers
+  const body = `# UK Timber & Fencing Company
 
-> DCtimbers is a UK timber merchant supplying fencing, gates, decking, timber and garden landscaping products to trade professionals and domestic customers, with branches in Woodford Halse (Northamptonshire), Marton and Warwick (Warwickshire).
+> UK Timber & Fencing Company is a UK timber merchant supplying fencing, gates, decking, timber and garden landscaping products to trade professionals and domestic customers, based in Long Buckby, Northamptonshire.
 
 ## Key pages
 
@@ -37,8 +37,6 @@ ${categoryLines || `- [All products](${BASE}/products)`}
 
 - UK Timber & Fencing Company: Long Buckby, NN6 7QJ, England, +44 7593 817869 (also on WhatsApp)
 - Sales: sales@dctimbers.co.uk
-- Woodford Halse: Old Station Yard, Station Rd, NN11 3RB, +44 1327 262124
-- Marton: The Old Garage, Coventry Rd, CV23 9RH, +44 1926 633739
 
 ## Optional
 

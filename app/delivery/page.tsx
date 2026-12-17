@@ -9,43 +9,17 @@ export const metadata: Metadata = {
 
 const depots = [
   {
-    name: "Woodford Halse Depot",
-    address: "Old Station Yard, Station Rd, Woodford Halse, Northamptonshire, NN11 3RB",
-    phone: "01327 262124",
+    name: "UK Timber & Fencing Company",
+    address: "Long Buckby, NN6 7QJ, England",
+    phone: "+44 7593 817869",
     email: "sales@dctimbers.co.uk",
-    map: "https://maps.google.com/?q=Old+Station+Yard+Station+Rd+Woodford+Halse+Northamptonshire+NN11+3RB",
+    map: "https://maps.google.com/?q=Long+Buckby+NN6+7QJ+England",
     coverage: [
       "Northamptonshire",
-      "South Warwickshire",
+      "Warwickshire",
+      "Leicestershire (South)",
       "Oxfordshire (North)",
       "Buckinghamshire (North)",
-      "Leicestershire (South)",
-    ],
-  },
-  {
-    name: "Marton Depot",
-    address: "The Old Garage, Coventry Rd, Marton, Warwickshire, CV23 9RH",
-    phone: "01926 633739",
-    email: "marton@dctimbers.co.uk",
-    map: "https://maps.google.com/?q=The+Old+Garage+Coventry+Rd+Marton+Warwickshire+CV23+9RH",
-    coverage: [
-      "Rugby & surrounds",
-      "Coventry (South)",
-      "Central Warwickshire",
-      "Northamptonshire (West)",
-    ],
-  },
-  {
-    name: "Warwick Depot",
-    address: "Unit 1, Park Farm, Banbury Road, Warwick, CV34 6ST",
-    phone: "01926 353199",
-    email: "warwick@dctimbers.co.uk",
-    map: "https://maps.google.com/?q=Unit+1+Park+Farm+Banbury+Road+Warwick+CV34+6ST",
-    coverage: [
-      "Warwick & Leamington Spa",
-      "Stratford-upon-Avon",
-      "South Warwickshire",
-      "Oxfordshire (North-West)",
     ],
   },
 ];
@@ -53,7 +27,7 @@ const depots = [
 const faqs = [
   {
     q: "What is your standard delivery radius?",
-    a: "We typically deliver within a 30-mile radius of each depot, covering the majority of Northamptonshire, Warwickshire, and surrounding counties. Deliveries outside this range may be possible — please call your nearest depot to discuss.",
+    a: "We typically deliver within a 30-mile radius of Long Buckby, covering the majority of Northamptonshire, Warwickshire, and surrounding counties. Deliveries outside this range may be possible — please call us on +44 7593 817869 to discuss.",
   },
   {
     q: "How long does delivery take?",
@@ -61,7 +35,7 @@ const faqs = [
   },
   {
     q: "Can I collect from the depot?",
-    a: "Yes — click & collect is available at all three depots. Simply place your order or call ahead, and our team will have your materials ready for loading when you arrive. A flatbed, trailer, or van is recommended for larger orders.",
+    a: "Yes — click & collect is available from our Long Buckby yard. Simply place your order or call ahead, and our team will have your materials ready for loading when you arrive. A flatbed, trailer, or van is recommended for larger orders.",
   },
   {
     q: "Is there a minimum order for delivery?",
@@ -98,11 +72,11 @@ export default function DeliveryPage() {
         Delivery Areas
       </h1>
       <p className="text-base opacity-75 mb-12 max-w-2xl" style={{ color: "var(--color-on-surface)" }}>
-        DCtimbers delivers trade-grade timber and fencing materials direct to your site, yard, or home across the Midlands and surrounding counties. Delivery is available from all three of our depots.
+        DCtimbers delivers trade-grade timber and fencing materials direct to your site, yard, or home across the Midlands and surrounding counties. Delivery is available direct from our Long Buckby yard.
       </p>
 
       {/* Depot coverage cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      <div className="grid grid-cols-1 max-w-md gap-6 mb-16">
         {depots.map((depot) => (
           <div
             key={depot.name}
@@ -114,7 +88,7 @@ export default function DeliveryPage() {
                 className="text-xs uppercase tracking-widest font-black block mb-1"
                 style={{ fontFamily: "var(--font-mono)", color: "var(--color-warning-orange)" }}
               >
-                Depot
+                Our Yard
               </span>
               <h2
                 className="text-lg font-black uppercase"
@@ -214,7 +188,7 @@ export default function DeliveryPage() {
           Need a Delivery Quote?
         </h3>
         <p className="text-sm opacity-75 mb-6 max-w-xl mx-auto" style={{ color: "var(--color-on-surface)" }}>
-          Contact your nearest depot directly or send us an enquiry and we&apos;ll get back to you with a delivery estimate and pricing.
+          Call or WhatsApp us on +44 7593 817869 or send us an enquiry and we&apos;ll get back to you with a delivery estimate and pricing.
         </p>
         <Link
           href="/contact"

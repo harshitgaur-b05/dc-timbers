@@ -9,27 +9,6 @@ const depots = [
     email: "",
     map: "https://maps.google.com/?q=Long+Buckby+NN6+7QJ+England",
   },
-  {
-    name: "Woodford Halse",
-    address: "Old Station Yard, Station Rd, Woodford Halse, Northamptonshire, NN11 3RB",
-    phone: "01327 262124",
-    email: "sales@dctimbers.co.uk",
-    map: "https://maps.google.com/?q=Old+Station+Yard+Station+Rd+Woodford+Halse+Northamptonshire+NN11+3RB",
-  },
-  {
-    name: "Marton",
-    address: "The Old Garage, Coventry Rd, Marton, Warwickshire, CV23 9RH",
-    phone: "01926 633739",
-    email: "marton@dctimbers.co.uk",
-    map: "https://maps.google.com/?q=The+Old+Garage+Coventry+Rd+Marton+Warwickshire+CV23+9RH",
-  },
-  {
-    name: "Warwick",
-    address: "Unit 1, Park Farm, Banbury Road, Warwick, CV34 6ST",
-    phone: "01926 353199",
-    email: "warwick@dctimbers.co.uk",
-    map: "https://maps.google.com/?q=Unit+1+Park+Farm+Banbury+Road+Warwick+CV34+6ST",
-  },
 ];
 
 const quickLinks = [
@@ -119,7 +98,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Col 3 — Depots */}
+        {/* Col 3 — Address */}
         <div>
           <h3
             className="text-sm font-black uppercase tracking-widest mb-4 pb-2 border-b"
@@ -129,7 +108,7 @@ export default function Footer() {
               borderColor: "rgba(255,255,255,0.1)",
             }}
           >
-            Our Depots
+            Find Us
           </h3>
           <div className="flex flex-col gap-5">
             {depots.map((d) => (

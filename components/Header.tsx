@@ -92,7 +92,7 @@ const mainNavigation: CategoryNav[] = [
       { label: "Agricultural & Equestrian", href: "/products?category=Agricultural" },
       { label: "Garden Structures", href: "/products?category=Garden+Structures" },
       { label: "Custom Joinery", href: "/products?category=Custom+Timber" },
-      { label: "Trade Depots & Delivery", href: "/contact" },
+      { label: "Contact & Delivery", href: "/contact" },
       { label: "Blog & Advice", href: "/blog" },
     ],
   },
