@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Product from "@/models/Product";
 import { getAdminSession } from "@/lib/auth";
+import { revalidateSite } from "@/lib/revalidate";
 
 function slugify(str: string): string {
   return str
@@ -53,6 +54,7 @@ export async function PATCH(req: NextRequest, { params }: Params) {
 
   const product = await Product.findByIdAndUpdate(id, { $set: body }, { new: true, runValidators: true }).lean();
   if (!product) return Response.json({ error: "Not found" }, { status: 404 });
+  revalidateSite();
   return Response.json(JSON.parse(JSON.stringify(product)));
 }
 
@@ -65,5 +67,6 @@ export async function DELETE(_req: NextRequest, { params }: Params) {
   await connectDB();
   const product = await Product.findByIdAndDelete(id);
   if (!product) return Response.json({ error: "Not found" }, { status: 404 });
+  revalidateSite();
   return Response.json({ success: true });
 }

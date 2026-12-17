@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Product from "@/models/Product";
 import { getAdminSession } from "@/lib/auth";
+import { revalidateSite } from "@/lib/revalidate";
 
 function slugify(str: string): string {
   return str
@@ -83,5 +84,6 @@ export async function POST(req: NextRequest) {
     slug,
   });
 
+  revalidateSite();
   return Response.json(JSON.parse(JSON.stringify(product)), { status: 201 });
 }

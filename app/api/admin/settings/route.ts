@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import SiteSettings from "@/models/SiteSettings";
 import { getAdminSession } from "@/lib/auth";
+import { revalidateSite } from "@/lib/revalidate";
 
 export async function GET(req: NextRequest) {
   await connectDB();
@@ -27,5 +28,6 @@ export async function PATCH(req: NextRequest) {
     settings = await SiteSettings.findOneAndUpdate({}, { $set: body }, { new: true }).lean();
   }
 
+  revalidateSite();
   return Response.json(JSON.parse(JSON.stringify(settings)));
 }
