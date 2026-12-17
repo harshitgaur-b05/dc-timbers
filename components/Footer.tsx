@@ -3,6 +3,13 @@ import Image from "next/image";
 
 const depots = [
   {
+    name: "UK Timber & Fencing Company",
+    address: "Long Buckby, NN6 7QJ, England",
+    phone: "+44 7593 817869",
+    email: "",
+    map: "https://maps.google.com/?q=Long+Buckby+NN6+7QJ+England",
+  },
+  {
     name: "Woodford Halse",
     address: "Old Station Yard, Station Rd, Woodford Halse, Northamptonshire, NN11 3RB",
     phone: "01327 262124",
@@ -65,7 +72,7 @@ export default function Footer() {
               className="text-2xl font-black uppercase tracking-tight"
               style={{ fontFamily: "var(--font-headline)", color: "var(--color-on-primary)" }}
             >
-              DCtimbers
+              UK Timber &amp; Fencing Company
             </span>
           </div>
           <p className="text-sm leading-relaxed opacity-75" style={{ color: "var(--color-on-primary)" }}>
@@ -197,7 +204,7 @@ export default function Footer() {
         style={{ borderColor: "rgba(255,255,255,0.1)" }}
       >
         <p className="text-xs opacity-50" style={{ color: "var(--color-on-primary)" }}>
-          © {year} DCtimbers. All Rights Reserved.
+          © {year} UK Timber & Fencing Company. All Rights Reserved.
         </p>
         <p
           className="text-xs opacity-40 uppercase tracking-widest"

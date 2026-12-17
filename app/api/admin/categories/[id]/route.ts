@@ -3,6 +3,7 @@ import { connectDB } from "@/lib/mongodb";
 import Category from "@/models/Category";
 import Product from "@/models/Product";
 import { getAdminSession } from "@/lib/auth";
+import { revalidateSite } from "@/lib/revalidate";
 
 function slugify(str: string): string {
   return str
@@ -44,6 +45,7 @@ export async function PATCH(req: NextRequest, { params }: Params) {
 
   const category = await Category.findByIdAndUpdate(id, { $set: body }, { new: true, runValidators: true }).lean();
   if (!category) return Response.json({ error: "Not found" }, { status: 404 });
+  revalidateSite();
   return Response.json(JSON.parse(JSON.stringify(category)));
 }
 
@@ -68,5 +70,6 @@ export async function DELETE(req: NextRequest, { params }: Params) {
   }
 
   await Category.findByIdAndDelete(id);
+  revalidateSite();
   return Response.json({ success: true });
 }

@@ -3,6 +3,9 @@ import Link from "next/link";
 import EnquiryForm from "@/components/EnquiryForm";
 import { connectDB } from "@/lib/mongodb";
 import SiteSettings from "@/models/SiteSettings";
+import Category from "@/models/Category";
+import Image from "next/image";
+import { cloudinaryOptimize } from "@/lib/cloudinaryUrl";
 
 export const metadata: Metadata = {
   title: "DCtimbers | Premium Timber, Gates, Fencing & Decking Merchant",
@@ -117,11 +120,16 @@ const localBusinessJsonLd = {
 
 export default async function HomePage() {
   let heroImage = "";
+  let whyUsImage = "";
+  const categoryImages: Record<string, string> = {};
   try {
     const conn = await connectDB();
     if (conn) {
       const settings = await SiteSettings.findOne().lean();
-      heroImage = (settings as any)?.heroBannerImage || "";
+      heroImage = cloudinaryOptimize((settings as any)?.heroBannerImage || "", 1920);
+      whyUsImage = (settings as any)?.whyUsImage || "";
+      const cats = (await Category.find({}, "slug image").lean()) as any[];
+      for (const c of cats) if (c.image) categoryImages[c.slug] = c.image;
     }
   } catch (err) {
     console.error("[HomePage] Error loading site settings:", err);
@@ -329,12 +337,22 @@ export default async function HomePage() {
                   className="h-64 border-b-2 relative overflow-hidden blueprint-grid flex items-center justify-center"
                   style={{ borderColor: "var(--color-primary)" }}
                 >
-                  <span
-                    className="material-symbols-outlined opacity-10 text-9xl group-hover:scale-110 transition-transform duration-500"
-                    style={{ color: "var(--color-primary)" }}
-                  >
-                    forest
-                  </span>
+                  {categoryImages[card.slug] ? (
+                    <Image
+                      src={categoryImages[card.slug]}
+                      alt={card.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+                  ) : (
+                    <span
+                      className="material-symbols-outlined opacity-10 text-9xl group-hover:scale-110 transition-transform duration-500"
+                      style={{ color: "var(--color-primary)" }}
+                    >
+                      forest
+                    </span>
+                  )}
                   {/* Stock badge */}
                   <div
                     className="absolute top-4 left-4 notched-tag px-3 py-1 text-white text-xs font-black uppercase tracking-widest"
@@ -416,12 +434,24 @@ export default async function HomePage() {
               className="border-2 h-[500px] blueprint-grid flex items-center justify-center overflow-hidden"
               style={{ borderColor: "var(--color-primary)" }}
             >
-              <span
-                className="material-symbols-outlined opacity-20"
-                style={{ color: "var(--color-primary)", fontSize: "160px" }}
-              >
-                hardware
-              </span>
+              {whyUsImage ? (
+                <div className="relative w-full h-full">
+                  <Image
+                    src={whyUsImage}
+                    alt="DCtimbers timber yard — built on reliability and quality"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                  />
+                </div>
+              ) : (
+                <span
+                  className="material-symbols-outlined opacity-20"
+                  style={{ color: "var(--color-primary)", fontSize: "160px" }}
+                >
+                  hardware
+                </span>
+              )}
             </div>
           </div>
 

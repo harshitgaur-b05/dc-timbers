@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
+import Image from "next/image";
+import { uploadImage } from "@/lib/uploadImage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -10,6 +12,7 @@ interface Category {
   slug: string;
   description?: string;
   order: number;
+  image?: string;
 }
 
 export default function AdminCategoriesPage() {
@@ -19,7 +22,25 @@ export default function AdminCategoriesPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [form, setForm] = useState({ name: "", description: "", order: 0 });
+  const [form, setForm] = useState({ name: "", description: "", order: 0, image: "" });
+  const [uploading, setUploading] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const handleImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    setError(null);
+    try {
+      const url = await uploadImage(file, "/api/admin/upload", { folder: "dctimbers/categories" });
+      setForm((f) => ({ ...f, image: url }));
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setUploading(false);
+      if (fileRef.current) fileRef.current.value = "";
+    }
+  };
 
   const fetchCategories = useCallback(async () => {
     setLoading(true);
@@ -51,7 +72,7 @@ export default function AdminCategoriesPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to save category");
-      setForm({ name: "", description: "", order: 0 });
+      setForm({ name: "", description: "", order: 0, image: "" });
       setEditingId(null);
       fetchCategories();
     } catch (e: any) {
@@ -75,12 +96,12 @@ export default function AdminCategoriesPage() {
 
   const startEdit = (c: Category) => {
     setEditingId(c._id);
-    setForm({ name: c.name, description: c.description || "", order: c.order || 0 });
+    setForm({ name: c.name, description: c.description || "", order: c.order || 0, image: c.image || "" });
   };
 
   const cancelEdit = () => {
     setEditingId(null);
-    setForm({ name: "", description: "", order: 0 });
+    setForm({ name: "", description: "", order: 0, image: "" });
   };
 
   return (
@@ -134,6 +155,21 @@ export default function AdminCategoriesPage() {
               rows={2}
             />
           </div>
+          <div className="sm:col-span-2">
+            <label className="block text-xs font-bold uppercase text-stone-500 mb-1">Category Image (shown on homepage &amp; catalogue)</label>
+            <div className="flex items-center gap-4">
+              <div className="relative w-32 h-24 bg-stone-100 border border-stone-200 rounded overflow-hidden flex items-center justify-center text-xs text-stone-400">
+                {form.image ? <Image src={form.image} alt="Category" fill className="object-cover" /> : "No image"}
+              </div>
+              <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={handleImage} className="hidden" />
+              <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading} className="px-3 py-2 bg-stone-200 text-stone-700 font-bold text-sm rounded hover:bg-stone-300 disabled:opacity-50">
+                {uploading ? "Uploading..." : "Upload Image"}
+              </button>
+              {form.image && (
+                <button type="button" onClick={() => setForm({ ...form, image: "" })} className="px-3 py-2 bg-red-100 text-red-700 font-bold text-sm rounded hover:bg-red-200">Remove</button>
+              )}
+            </div>
+          </div>
         </div>
         <div className="mt-4 flex gap-2 justify-end">
           {editingId && (
@@ -165,6 +201,7 @@ export default function AdminCategoriesPage() {
             <thead className="bg-stone-100 border-b border-stone-200 uppercase text-xs text-stone-500 font-bold">
               <tr>
                 <th className="px-4 py-3 w-16 text-center">Order</th>
+                <th className="px-4 py-3 w-20">Image</th>
                 <th className="px-4 py-3">Category Name</th>
                 <th className="px-4 py-3">Slug</th>
                 <th className="px-4 py-3 text-right">Actions</th>
@@ -174,6 +211,11 @@ export default function AdminCategoriesPage() {
               {categories.map((c) => (
                 <tr key={c._id} className="hover:bg-stone-50">
                   <td className="px-4 py-3 text-center text-stone-500 font-mono">{c.order}</td>
+                  <td className="px-4 py-3">
+                    <div className="relative w-14 h-10 bg-stone-100 rounded overflow-hidden">
+                      {c.image && <Image src={c.image} alt={c.name} fill sizes="56px" className="object-cover" />}
+                    </div>
+                  </td>
                   <td className="px-4 py-3 font-bold text-stone-800">{c.name}</td>
                   <td className="px-4 py-3 text-stone-500 font-mono text-xs">{c.slug}</td>
                   <td className="px-4 py-3 text-right">

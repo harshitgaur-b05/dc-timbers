@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { WHATSAPP_URL, WhatsAppIcon } from "@/components/WhatsAppButton";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -135,7 +136,7 @@ export default function Header() {
           <div className="relative h-10 w-10 sm:h-11 sm:w-11 transition-transform duration-300 group-hover:scale-105">
             <Image
               src="/logo.jpeg"
-              alt="DCtimbers Logo"
+              alt="UK Timber & Fencing Company Logo"
               fill
               className="object-contain rounded-sm"
               priority
@@ -143,13 +144,13 @@ export default function Header() {
           </div>
           <div className="flex flex-col">
             <span
-              className="text-2xl sm:text-3xl font-black tracking-tight uppercase leading-none text-white group-hover:text-amber-400 transition-colors"
+              className="text-sm min-[400px]:text-base sm:text-2xl font-black tracking-tight uppercase leading-none text-white group-hover:text-amber-400 transition-colors"
               style={{ fontFamily: "var(--font-headline)" }}
             >
-              DCtimbers
+              UK Timber &amp; Fencing Company
             </span>
             <span className="text-[10px] tracking-widest uppercase font-mono text-amber-400/90 font-semibold hidden sm:inline">
-              Timber &amp; Fencing Merchants
+              Trade &amp; Retail Timber Merchants
             </span>
           </div>
         </Link>
@@ -158,16 +159,25 @@ export default function Header() {
         <div className="flex items-center gap-3 sm:gap-6">
           <div className="hidden md:flex flex-col text-right">
             <span className="text-[11px] uppercase tracking-wider text-stone-400 font-mono">
-              Depot Sales Helpline
+              Call Us
             </span>
             <a
-              href="tel:01327262124"
+              href="tel:+447593817869"
               className="text-sm font-bold text-amber-400 hover:text-amber-300 transition-colors flex items-center gap-1.5 justify-end"
             >
               <svg className="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
               </svg>
-              01327 262124
+              +44 7593 817869
+            </a>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-bold text-[#25D366] hover:text-[#4ae38a] transition-colors flex items-center gap-1.5 justify-end mt-0.5"
+            >
+              <WhatsAppIcon className="w-3.5 h-3.5" />
+              WhatsApp us
             </a>
           </div>
 
@@ -293,13 +303,13 @@ export default function Header() {
             <div className="p-4 border-b border-amber-900/50 flex items-center justify-between bg-[#150d08]">
               <div className="flex items-center gap-2.5">
                 <div className="relative h-7 w-7">
-                  <Image src="/logo.jpeg" alt="DCtimbers" fill sizes="48px" className="object-contain rounded-xs" />
+                  <Image src="/logo.jpeg" alt="UK Timber & Fencing Company" fill sizes="48px" className="object-contain rounded-xs" />
                 </div>
                 <span
                   className="font-black text-lg text-white uppercase tracking-tight"
                   style={{ fontFamily: "var(--font-headline)" }}
                 >
-                  DCtimbers Menu
+                  UK Timber &amp; Fencing Menu
                 </span>
               </div>
               <button
@@ -315,9 +325,9 @@ export default function Header() {
 
             {/* Phone Helpline Banner inside Drawer */}
             <div className="px-4 py-2.5 bg-amber-950 border-b border-amber-900/40 text-xs font-semibold flex items-center justify-between text-amber-200">
-              <span>Depot Helpline:</span>
-              <a href="tel:01327262124" className="text-amber-400 underline font-bold">
-                01327 262124
+              <span>Call Us:</span>
+              <a href="tel:+447593817869" className="text-amber-400 underline font-bold">
+                +44 7593 817869
               </a>
             </div>
 

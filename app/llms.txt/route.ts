@@ -35,6 +35,7 @@ ${categoryLines || `- [All products](${BASE}/products)`}
 
 ## Contact
 
+- UK Timber & Fencing Company: Long Buckby, NN6 7QJ, England, +44 7593 817869 (also on WhatsApp)
 - Sales: sales@dctimbers.co.uk
 - Woodford Halse: Old Station Yard, Station Rd, NN11 3RB, +44 1327 262124
 - Marton: The Old Garage, Coventry Rd, CV23 9RH, +44 1926 633739

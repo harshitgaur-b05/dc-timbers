@@ -8,10 +8,13 @@ export default function SiteSettingsPage() {
   const [heroBannerImage, setHeroBannerImage] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [whyUsImage, setWhyUsImage] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [uploadingWhy, setUploadingWhy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const whyInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     async function load() {
@@ -20,6 +23,7 @@ export default function SiteSettingsPage() {
         if (res.ok) {
           const data = await res.json();
           setHeroBannerImage(data.heroBannerImage || "");
+          setWhyUsImage(data.whyUsImage || "");
         }
       } catch (err) {
         console.error("Failed to load settings:", err);
@@ -44,6 +48,20 @@ export default function SiteSettingsPage() {
     }
   };
 
+  const handleWhyUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingWhy(true);
+    setError(null);
+    try {
+      setWhyUsImage(await uploadImage(file, "/api/admin/upload", { folder: "dctimbers/settings" }));
+    } catch (e: any) {
+      setError(e.message);
+    } finally {
+      setUploadingWhy(false);
+    }
+  };
+
   const handleSave = async () => {
     setSaving(true);
     setError(null);
@@ -52,7 +70,7 @@ export default function SiteSettingsPage() {
       const res = await fetch("/api/admin/settings", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ heroBannerImage }),
+        body: JSON.stringify({ heroBannerImage, whyUsImage }),
       });
       if (!res.ok) {
         const data = await res.json();
@@ -140,6 +158,51 @@ export default function SiteSettingsPage() {
             <p className="text-xs text-amber-700 mt-2 font-bold">After uploading, click &quot;Save Settings&quot; below to publish the banner.</p>
             <p className="text-xs text-stone-400 mt-1">Recommended size: 1920x1080 (JPG, WEBP). Will be cropped automatically to fit.</p>
           </div>
+        </div>
+      </div>
+
+      <div className="bg-white border border-stone-200 rounded-lg p-6 mt-6">
+        <h2 className="font-black text-lg uppercase text-stone-700 mb-5 pb-3 border-b border-stone-100">
+          Homepage &quot;Built on Reliability &amp; Quality&quot; Image
+        </h2>
+        <div className="space-y-4">
+          <div className="relative w-full max-w-md h-64 bg-stone-100 rounded-lg overflow-hidden flex items-center justify-center border border-stone-200">
+            {whyUsImage ? (
+              <Image src={whyUsImage} alt="Reliability and Quality Preview" fill className="object-cover" />
+            ) : (
+              <div className="text-center text-stone-400">
+                <span className="material-symbols-outlined text-4xl mb-2">image</span>
+                <p className="text-sm">No image set</p>
+              </div>
+            )}
+          </div>
+          <input
+            ref={whyInputRef}
+            type="file"
+            accept="image/jpeg,image/jpg,image/png,image/webp"
+            onChange={handleWhyUpload}
+            className="hidden"
+          />
+          <div className="flex gap-4">
+            <button
+              type="button"
+              onClick={() => whyInputRef.current?.click()}
+              disabled={uploadingWhy}
+              className="px-4 py-2 bg-stone-200 text-stone-700 font-bold text-sm rounded hover:bg-stone-300 disabled:opacity-50"
+            >
+              {uploadingWhy ? "Uploading..." : "Upload New Image"}
+            </button>
+            {whyUsImage && (
+              <button
+                type="button"
+                onClick={() => setWhyUsImage("")}
+                className="px-4 py-2 bg-red-100 text-red-700 font-bold text-sm rounded hover:bg-red-200"
+              >
+                Remove Image
+              </button>
+            )}
+          </div>
+          <p className="text-xs text-stone-400">Recommended: portrait or square, around 1000x1000 (JPG, WEBP). Click &quot;Save Settings&quot; after uploading.</p>
         </div>
       </div>
 

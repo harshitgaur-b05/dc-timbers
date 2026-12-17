@@ -8,6 +8,13 @@ export const metadata: Metadata = {
 
 const depots = [
   {
+    name: "UK Timber & Fencing Company",
+    address: "Long Buckby, NN6 7QJ, England",
+    phone: "+44 7593 817869",
+    email: "",
+    map: "https://maps.google.com/?q=Long+Buckby+NN6+7QJ+England",
+  },
+  {
     name: "Woodford Halse Depot",
     address: "Old Station Yard, Station Rd, Woodford Halse, Northamptonshire, NN11 3RB",
     phone: "01327 262124",
@@ -46,7 +53,7 @@ export default function ContactPage() {
       </div>
 
       {/* 3 Depot Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
         {depots.map((d) => (
           <div
             key={d.name}
@@ -85,6 +92,7 @@ export default function ContactPage() {
                 </span>
                 {d.phone}
               </a>
+              {d.email && (
               <a
                 href={`mailto:${d.email}`}
                 className="flex items-center gap-2 text-sm opacity-80 hover:underline"
@@ -95,6 +103,7 @@ export default function ContactPage() {
                 </span>
                 {d.email}
               </a>
+              )}
               <a
                 href={d.map}
                 target="_blank"
