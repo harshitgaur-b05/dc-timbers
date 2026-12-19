@@ -40,7 +40,7 @@ export default function PrivacyPage() {
             DCtimbers (trading name of DC Timber & Fencing Ltd) is a timber and fencing supplier operating from depots in Northamptonshire and Warwickshire, England. We are the data controller responsible for your personal information collected via this website and through our business operations.
           </p>
           <p className="opacity-80 mt-2">
-            Contact: <a href="mailto:sales@dctimbers.co.uk" className="underline font-bold" style={{ color: "var(--color-warning-orange)" }}>sales@dctimbers.co.uk</a>
+            Contact: <a href="mailto:devanshumudgal1995@gmail.com" className="underline font-bold" style={{ color: "var(--color-warning-orange)" }}>devanshumudgal1995@gmail.com</a>
           </p>
         </section>
 
@@ -106,7 +106,7 @@ export default function PrivacyPage() {
             <li>Lodge a complaint with the ICO (Information Commissioner&apos;s Office) at <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "var(--color-warning-orange)" }}>ico.org.uk</a></li>
           </ul>
           <p className="opacity-80 mt-3">
-            To exercise any of these rights, email us at <a href="mailto:sales@dctimbers.co.uk" className="underline font-bold" style={{ color: "var(--color-warning-orange)" }}>sales@dctimbers.co.uk</a>.
+            To exercise any of these rights, email us at <a href="mailto:devanshumudgal1995@gmail.com" className="underline font-bold" style={{ color: "var(--color-warning-orange)" }}>devanshumudgal1995@gmail.com</a>.
           </p>
         </section>
 

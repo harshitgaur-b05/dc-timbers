@@ -87,7 +87,7 @@ export default function AdminLoginPage() {
               className="w-full px-4 py-3 bg-[#180e08] border border-amber-900/60 text-white rounded outline-none focus:border-amber-400 text-sm transition-colors"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@dctimbers.co.uk"
+              placeholder="devanshumudgal1995@gmail.com"
             />
           </div>
 

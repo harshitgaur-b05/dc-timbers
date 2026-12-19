@@ -74,7 +74,7 @@ const localBusinessJsonLd = {
   name: "UK Timber & Fencing Company",
   url: "https://www.uktimberandfencing.co.uk",
   telephone: "+447593817869",
-  email: "sales@dctimbers.co.uk",
+  email: "devanshumudgal1995@gmail.com",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Long Buckby",

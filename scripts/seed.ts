@@ -136,7 +136,7 @@ async function main() {
   console.log(`✅  Inserted ${docs.length} products`);
 
   // -- Seed admin user (idempotent)
-  const adminEmail = "admin@dctimbers.co.uk";
+  const adminEmail = "devanshumudgal1995@gmail.com";
   const existing = await User.findOne({ email: adminEmail });
   if (!existing) {
     const hashed = await bcrypt.hash("Admin1234!", 12);

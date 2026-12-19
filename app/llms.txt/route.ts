@@ -36,7 +36,7 @@ ${categoryLines || `- [All products](${BASE}/products)`}
 ## Contact
 
 - UK Timber & Fencing Company: Long Buckby, NN6 7QJ, England, +44 7593 817869 (also on WhatsApp)
-- Sales: sales@dctimbers.co.uk
+- Sales: devanshumudgal1995@gmail.com
 
 ## Optional
 

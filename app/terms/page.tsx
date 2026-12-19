@@ -107,8 +107,8 @@ export default function TermsPage() {
           </h2>
           <p className="opacity-80">
             For any queries regarding these terms, please contact us at{" "}
-            <a href="mailto:sales@dctimbers.co.uk" className="underline font-bold" style={{ color: "var(--color-warning-orange)" }}>
-              sales@dctimbers.co.uk
+            <a href="mailto:devanshumudgal1995@gmail.com" className="underline font-bold" style={{ color: "var(--color-warning-orange)" }}>
+              devanshumudgal1995@gmail.com
             </a>{" "}
             or call your nearest depot.
           </p>

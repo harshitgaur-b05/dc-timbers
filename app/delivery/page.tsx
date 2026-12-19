@@ -12,7 +12,7 @@ const depots = [
     name: "UK Timber & Fencing Company",
     address: "Long Buckby, NN6 7QJ, England",
     phone: "+44 7593 817869",
-    email: "sales@dctimbers.co.uk",
+    email: "devanshumudgal1995@gmail.com",
     map: "https://maps.google.com/?q=Long+Buckby+NN6+7QJ+England",
     coverage: [
       "Northamptonshire",
