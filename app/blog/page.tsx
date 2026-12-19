@@ -4,7 +4,7 @@ import { connectDB } from "@/lib/mongodb";
 import BlogPost from "@/models/BlogPost";
 
 export const metadata: Metadata = {
-  title: "Timber & Fencing Knowledge Base & Blog | DCtimbers",
+  title: "Timber & Fencing Knowledge Base & Blog",
   description:
     "Guides, trade advice, installation tips, and timber maintenance updates from the DCtimbers team.",
 };

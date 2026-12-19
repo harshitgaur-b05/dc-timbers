@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import EnquiryForm from "@/components/EnquiryForm";
 
 export const metadata: Metadata = {
-  title: "Contact Us & Request a Quote | DCtimbers",
+  title: "Contact Us & Request a Quote",
   description: "Contact UK Timber & Fencing Company in Long Buckby, NN6 7QJ. Phone, WhatsApp, address and direct quote request form.",
 };
 

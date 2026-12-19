@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Delivery Areas | DCtimbers",
+  title: "Delivery Areas",
   description:
     "Find out about DCtimbers delivery coverage across Northamptonshire, Warwickshire, and surrounding counties.",
 };

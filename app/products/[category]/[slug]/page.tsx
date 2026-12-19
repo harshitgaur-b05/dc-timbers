@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       const product = await Product.findOne({ slug }).lean();
       if (product) {
         return {
-          title: `${product.product_name} | ${product.category} | DCtimbers`,
+          title: `${product.product_name} | ${product.category}`,
           description: product.description || `Buy ${product.product_name} from DCtimbers.`,
         };
       }

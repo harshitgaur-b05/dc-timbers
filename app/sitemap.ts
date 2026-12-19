@@ -4,9 +4,9 @@ import Product from '@/models/Product'
 import BlogPost from '@/models/BlogPost'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://www.dctimbers.co.uk'
+  const baseUrl = 'https://www.uktimberandfencing.co.uk'
 
-  const routes = ['', '/products', '/contact', '/blog'].map((route) => ({
+  const routes = ['', '/products', '/contact', '/blog', '/delivery', '/privacy', '/terms'].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: 'daily' as const,

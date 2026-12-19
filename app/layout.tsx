@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   },
   description:
     "DCtimbers supplies premium fencing, bespoke gates, decking and timber products to trade and public customers across the Midlands. Get a quote today.",
-  metadataBase: new URL("https://www.dctimbers.co.uk"),
+  metadataBase: new URL("https://www.uktimberandfencing.co.uk"),
   openGraph: {
     siteName: "DCtimbers",
     type: "website",

@@ -3,7 +3,7 @@ import Category from "@/models/Category";
 
 export const revalidate = 3600;
 
-const BASE = "https://www.dctimbers.co.uk";
+const BASE = "https://www.uktimberandfencing.co.uk";
 
 export async function GET() {
   let categoryLines = "";

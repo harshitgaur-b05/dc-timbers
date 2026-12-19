@@ -5,7 +5,7 @@ import { connectDB } from "@/lib/mongodb";
 import Product from "@/models/Product";
 
 export const metadata: Metadata = {
-  title: "All Timber & Fencing Products | DCtimbers",
+  title: "All Timber & Fencing Products",
   description:
     "Browse our complete inventory of fencing, gates, decking, timber, and garden landscaping products.",
 };

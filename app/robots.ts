@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/admin', '/api'],
       },
     ],
-    sitemap: 'https://www.dctimbers.co.uk/sitemap.xml',
+    sitemap: 'https://www.uktimberandfencing.co.uk/sitemap.xml',
   }
 }

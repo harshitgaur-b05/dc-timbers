@@ -25,7 +25,6 @@ const legalLinks = [
   { href: "/terms", label: "Terms of Service" },
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/delivery", label: "Delivery Areas" },
-  { href: "/admin/login", label: "Admin Portal" },
 ];
 
 export default function Footer() {

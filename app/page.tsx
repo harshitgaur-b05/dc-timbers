@@ -8,7 +8,7 @@ import Image from "next/image";
 import { cloudinaryOptimize } from "@/lib/cloudinaryUrl";
 
 export const metadata: Metadata = {
-  title: "DCtimbers | Premium Timber, Gates, Fencing & Decking Merchant",
+  title: { absolute: "DCtimbers | Premium Timber, Gates, Fencing & Decking Merchant" },
   description:
     "DCtimbers supplies premium fencing, bespoke gates, decking and structural timber to trade and public across the Midlands. Based in Long Buckby, Northamptonshire.",
 };
@@ -71,7 +71,7 @@ const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "UK Timber & Fencing Company",
-  url: "https://www.dctimbers.co.uk",
+  url: "https://www.uktimberandfencing.co.uk",
   telephone: "+447593817869",
   email: "sales@dctimbers.co.uk",
   address: {

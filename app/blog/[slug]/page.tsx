@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       const post = await BlogPost.findOne({ slug, published: true }).lean();
       if (post) {
         return {
-          title: post.metaTitle || `${post.title} | DCtimbers Blog`,
+          title: post.metaTitle || `${post.title}`,
           description:
             post.metaDescription ||
             post.excerpt ||
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       }
     }
   } catch {}
-  return { title: "Blog | DCtimbers" };
+  return { title: "Blog" };
 }
 
 export const revalidate = 3600;

@@ -26,13 +26,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       const sample = await Product.findOne({ categorySlug: category }).lean();
       const name = sample?.category || category.replace(/-/g, " ");
       return {
-        title: `${name} | DCtimbers Catalogue`,
+        title: `${name}`,
         description: `Explore our trade-grade range of ${name} at DCtimbers.`,
       };
     }
   } catch {}
   return {
-    title: `${category.replace(/-/g, " ")} | DCtimbers Catalogue`,
+    title: `${category.replace(/-/g, " ")}`,
   };
 }
 
