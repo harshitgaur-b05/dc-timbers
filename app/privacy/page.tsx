@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Learn how DCtimbers collects, uses, and protects your personal data in accordance with UK GDPR.",
+    "Learn how UK Timber & Fencing collects, uses, and protects your personal data in accordance with UK GDPR.",
 };
 
 export default function PrivacyPage() {

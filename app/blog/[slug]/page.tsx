@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
           description:
             post.metaDescription ||
             post.excerpt ||
-            `Read ${post.title} on the DCtimbers trade journal.`,
+            `Read ${post.title} on the UK Timber & Fencing trade journal.`,
         };
       }
     }

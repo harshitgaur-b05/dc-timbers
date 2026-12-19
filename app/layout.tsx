@@ -5,14 +5,14 @@ import AppShell from "@/components/AppShell";
 export const metadata: Metadata = {
   title: {
     default:
-      "DCtimbers | Trade & Retail Timber Merchant — Fencing, Gates, Decking",
-    template: "%s | DCtimbers",
+      "UK Timber & Fencing | Trade & Retail Timber Merchant — Fencing, Gates, Decking",
+    template: "%s | UK Timber & Fencing",
   },
   description:
-    "DCtimbers supplies premium fencing, bespoke gates, decking and timber products to trade and public customers across the Midlands. Get a quote today.",
+    "UK Timber & Fencing supplies premium fencing, bespoke gates, decking and timber products to trade and public customers across the Midlands. Get a quote today.",
   metadataBase: new URL("https://www.uktimberandfencing.co.uk"),
   openGraph: {
-    siteName: "DCtimbers",
+    siteName: "UK Timber & Fencing",
     type: "website",
     images: ["/og-default.jpg"],
   },

@@ -8,9 +8,10 @@ import Image from "next/image";
 import { cloudinaryOptimize } from "@/lib/cloudinaryUrl";
 
 export const metadata: Metadata = {
-  title: { absolute: "DCtimbers | Premium Timber, Gates, Fencing & Decking Merchant" },
+  title: { absolute: "UK Timber and Fencing | Timber, Gates, Fencing & Decking" },
   description:
-    "DCtimbers supplies premium fencing, bespoke gates, decking and structural timber to trade and public across the Midlands. Based in Long Buckby, Northamptonshire.",
+    "UK Timber and Fencing (uktimberandfencing.co.uk) supplies premium fencing, gates, decking and timber to trade and public across the Midlands. Long Buckby, Northants.",
+  alternates: { canonical: "/" },
 };
 
 const trustItems = [

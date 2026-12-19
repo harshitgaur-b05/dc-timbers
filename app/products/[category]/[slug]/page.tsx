@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       if (product) {
         return {
           title: `${product.product_name} | ${product.category}`,
-          description: product.description || `Buy ${product.product_name} from DCtimbers.`,
+          description: product.description || `Buy ${product.product_name} from UK Timber & Fencing.`,
         };
       }
     }
@@ -79,7 +79,7 @@ export default async function ProductDetailPage({ params }: Params) {
     "@type": "Product",
     name: product.product_name,
     description: product.description || product.notes,
-    brand: { "@type": "Brand", name: "DCtimbers" },
+    brand: { "@type": "Brand", name: "UK Timber & Fencing" },
     offers: minPrice ? { "@type": "Offer", priceCurrency: "GBP", price: minPrice, availability: "https://schema.org/InStock" } : undefined,
   };
 

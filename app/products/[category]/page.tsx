@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       const name = sample?.category || category.replace(/-/g, " ");
       return {
         title: `${name}`,
-        description: `Explore our trade-grade range of ${name} at DCtimbers.`,
+        description: `Explore our trade-grade range of ${name} at UK Timber & Fencing.`,
       };
     }
   } catch {}

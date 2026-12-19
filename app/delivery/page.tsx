@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Delivery Areas",
   description:
-    "Find out about DCtimbers delivery coverage across Northamptonshire, Warwickshire, and surrounding counties.",
+    "Find out about UK Timber & Fencing delivery coverage across Northamptonshire, Warwickshire, and surrounding counties.",
 };
 
 const depots = [

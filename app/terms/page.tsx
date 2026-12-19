@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Read the terms and conditions governing the use of DCtimbers products and services.",
+    "Read the terms and conditions governing the use of UK Timber & Fencing products and services.",
 };
 
 export default function TermsPage() {
