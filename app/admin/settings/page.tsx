@@ -3,17 +3,16 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { uploadImage } from "@/lib/uploadImage";
+import HeroSlidesEditor, { emptySlide, SlideForm } from "@/components/admin/HeroSlidesEditor";
 
 export default function SiteSettingsPage() {
-  const [heroBannerImage, setHeroBannerImage] = useState("");
+  const [slides, setSlides] = useState<SlideForm[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [whyUsImage, setWhyUsImage] = useState("");
-  const [uploading, setUploading] = useState(false);
   const [uploadingWhy, setUploadingWhy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const whyInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -22,7 +21,13 @@ export default function SiteSettingsPage() {
         const res = await fetch("/api/admin/settings");
         if (res.ok) {
           const data = await res.json();
-          setHeroBannerImage(data.heroBannerImage || "");
+          // A banner saved before slides existed becomes the first slide.
+          const saved: Partial<SlideForm>[] = data.heroSlides?.length
+            ? data.heroSlides
+            : data.heroBannerImage
+              ? [{ image: data.heroBannerImage }]
+              : [];
+          setSlides(saved.map((s) => ({ ...emptySlide(), ...s })));
           setWhyUsImage(data.whyUsImage || "");
         }
       } catch (err) {
@@ -33,20 +38,6 @@ export default function SiteSettingsPage() {
     }
     load();
   }, []);
-
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploading(true);
-    setError(null);
-    try {
-      setHeroBannerImage(await uploadImage(file, "/api/admin/upload", { folder: "dctimbers/settings" }));
-    } catch (e: any) {
-      setError(e.message);
-    } finally {
-      setUploading(false);
-    }
-  };
 
   const handleWhyUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -70,7 +61,7 @@ export default function SiteSettingsPage() {
       const res = await fetch("/api/admin/settings", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ heroBannerImage, whyUsImage }),
+        body: JSON.stringify({ heroSlides: slides, heroBannerImage: slides[0]?.image || "", whyUsImage }),
       });
       if (!res.ok) {
         const data = await res.json();
@@ -113,52 +104,12 @@ export default function SiteSettingsPage() {
       )}
 
       <div className="bg-white border border-stone-200 rounded-lg p-6">
-        <h2 className="font-black text-lg uppercase text-stone-700 mb-5 pb-3 border-b border-stone-100">
-          Homepage Hero Banner
-        </h2>
-        <div className="space-y-4">
-          <div className="relative w-full h-64 bg-stone-100 rounded-lg overflow-hidden flex items-center justify-center border border-stone-200">
-            {heroBannerImage ? (
-              <Image src={heroBannerImage} alt="Hero Banner Preview" fill className="object-cover" />
-            ) : (
-              <div className="text-center text-stone-400">
-                <span className="material-symbols-outlined text-4xl mb-2">image</span>
-                <p className="text-sm">No banner image set</p>
-              </div>
-            )}
-          </div>
-
-          <div>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/jpeg,image/jpg,image/png,image/webp"
-              onChange={handleImageUpload}
-              className="hidden"
-            />
-            <div className="flex gap-4">
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                disabled={uploading}
-                className="px-4 py-2 bg-stone-200 text-stone-700 font-bold text-sm rounded hover:bg-stone-300 disabled:opacity-50"
-              >
-                {uploading ? "Uploading..." : "Upload New Image"}
-              </button>
-              {heroBannerImage && (
-                <button
-                  type="button"
-                  onClick={() => setHeroBannerImage("")}
-                  className="px-4 py-2 bg-red-100 text-red-700 font-bold text-sm rounded hover:bg-red-200"
-                >
-                  Remove Image
-                </button>
-              )}
-            </div>
-            <p className="text-xs text-amber-700 mt-2 font-bold">After uploading, click &quot;Save Settings&quot; below to publish the banner.</p>
-            <p className="text-xs text-stone-400 mt-1">Recommended size: 1920x1080 (JPG, WEBP). Will be cropped automatically to fit.</p>
-          </div>
-        </div>
+        <h2 className="font-black text-lg uppercase text-stone-700 mb-2">Homepage Hero Carousel</h2>
+        <p className="text-xs text-stone-400 mb-5 pb-3 border-b border-stone-100">
+          Slides rotate at the top of the home page. With one slide it is a static banner. Recommended image
+          size 1920x1080. Click &quot;Save Settings&quot; below to publish your changes.
+        </p>
+        <HeroSlidesEditor slides={slides} onChange={setSlides} onError={setError} />
       </div>
 
       <div className="bg-white border border-stone-200 rounded-lg p-6 mt-6">

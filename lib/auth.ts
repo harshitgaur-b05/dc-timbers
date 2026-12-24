@@ -1,7 +1,6 @@
 import jwt from "jsonwebtoken";
 import { cookies } from "next/headers";
 
-const JWT_SECRET = process.env.JWT_SECRET || "dctimbers_jwt_fallback_secret";
 const COOKIE_NAME = "dctimbers_admin_session";
 
 export interface AdminPayload {
@@ -10,13 +9,21 @@ export interface AdminPayload {
   role: string;
 }
 
+/** There is deliberately no fallback: a missing secret must stop logins. */
+function getSecret(): string {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) throw new Error("JWT_SECRET is not set");
+  return secret;
+}
+
 export function signAdminToken(payload: AdminPayload): string {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: "7d" });
+  return jwt.sign(payload, getSecret(), { expiresIn: "7d" });
 }
 
 export function verifyAdminToken(token: string): AdminPayload | null {
+  const secret = getSecret();
   try {
-    return jwt.verify(token, JWT_SECRET) as AdminPayload;
+    return jwt.verify(token, secret) as AdminPayload;
   } catch {
     return null;
   }

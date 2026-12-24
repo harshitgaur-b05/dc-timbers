@@ -25,6 +25,14 @@ export async function uploadImage(
   endpoint: string,
   extra: Record<string, string> = {}
 ): Promise<string> {
+  return (await uploadImageWithId(file, endpoint, extra)).url;
+}
+
+export async function uploadImageWithId(
+  file: File,
+  endpoint: string,
+  extra: Record<string, string> = {}
+): Promise<{ url: string; publicId: string }> {
   const prepared = await downscale(file);
   const fd = new FormData();
   fd.append("image", prepared);
@@ -42,5 +50,5 @@ export async function uploadImage(
     if (res.status === 413) throw new Error("Image is too large to upload. Try a smaller image.");
     throw new Error(data?.error || `Upload failed (HTTP ${res.status})`);
   }
-  return data.url as string;
+  return { url: data.url as string, publicId: (data.publicId || data.public_id || "") as string };
 }

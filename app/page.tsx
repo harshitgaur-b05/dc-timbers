@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import EnquiryForm from "@/components/EnquiryForm";
+import HeroCarousel, { HeroSlide } from "@/components/HeroCarousel";
+import BlogCard from "@/components/BlogCard";
+import { getPublished } from "@/lib/blog";
+import type { Blog } from "@/lib/blogTypes";
 import { connectDB } from "@/lib/mongodb";
 import SiteSettings from "@/models/SiteSettings";
 import Category from "@/models/Category";
 import Image from "next/image";
-import { cloudinaryOptimize } from "@/lib/cloudinaryUrl";
 
 export const metadata: Metadata = {
   title: { absolute: "UK Timber and Fencing | Timber, Gates, Fencing & Decking" },
@@ -68,6 +71,8 @@ const whyFeatures = [
   },
 ];
 
+export const revalidate = 3600;
+
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
@@ -86,20 +91,31 @@ const localBusinessJsonLd = {
 
 
 export default async function HomePage() {
-  let heroImage = "";
+  let slides: HeroSlide[] = [];
+  let latestPosts: Blog[] = [];
   let whyUsImage = "";
   const categoryImages: Record<string, string> = {};
   try {
     const conn = await connectDB();
     if (conn) {
       const settings = await SiteSettings.findOne().lean();
-      heroImage = cloudinaryOptimize((settings as any)?.heroBannerImage || "", 1920);
+      const saved: Partial<HeroSlide>[] = (settings as any)?.heroSlides || [];
+      const banner: Partial<HeroSlide> = { image: (settings as any)?.heroBannerImage };
+      slides = (saved.length ? saved : [banner])
+        .filter((slide) => slide.image)
+        .map((slide) => ({ image: slide.image!, alt: slide.alt || "" }));
       whyUsImage = (settings as any)?.whyUsImage || "";
       const cats = (await Category.find({}, "slug image").lean()) as any[];
       for (const c of cats) if (c.image) categoryImages[c.slug] = c.image;
     }
   } catch (err) {
     console.error("[HomePage] Error loading site settings:", err);
+  }
+
+  try {
+    latestPosts = (await getPublished()).slice(0, 3);
+  } catch (err) {
+    console.error("[HomePage] Error loading posts:", err);
   }
 
   return (
@@ -110,20 +126,7 @@ export default async function HomePage() {
       />
 
       {/* ── HERO ───────────────────────────────────────────────────────── */}
-      <section
-        className="relative min-h-[85vh] flex items-center overflow-hidden blueprint-grid"
-        style={{ backgroundColor: "var(--color-surface-container-low)" }}
-      >
-        {/* Dark overlay bg */}
-        <div
-          className="absolute inset-0 z-0 bg-cover bg-center"
-          style={{
-            backgroundImage: heroImage
-              ? `linear-gradient(135deg, rgba(50,34,20,0.85) 0%, rgba(50,34,20,0.6) 60%, rgba(50,34,20,0.3) 100%), url(${heroImage})`
-              : "linear-gradient(135deg, rgba(50,34,20,0.85) 0%, rgba(50,34,20,0.6) 60%, rgba(50,34,20,0.3) 100%)",
-          }}
-        />
-
+      <HeroCarousel slides={slides}>
         {/* Decorative measurement lines */}
         <div className="absolute bottom-10 right-10 hidden lg:flex flex-col items-end opacity-30 gap-1">
           {["C24 GRADED", "TANALITH-E TREATED", "FSC CERTIFIED"].map((l) => (
@@ -217,7 +220,7 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+      </HeroCarousel>
 
       {/* ── TRUST BAR ─────────────────────────────────────────────────── */}
       <section
@@ -525,6 +528,40 @@ export default async function HomePage() {
           </cite>
         </div>
       </section>
+
+      {/* ── LATEST POSTS ─────────────────────────────────────────────── */}
+      {latestPosts.length > 0 && (
+        <section className="py-12 sm:py-20" style={{ backgroundColor: "var(--color-surface-container-low)" }}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 sm:mb-12 flex items-end justify-between gap-4">
+              <div>
+                <h2
+                  className="text-2xl sm:text-4xl font-black uppercase"
+                  style={{ fontFamily: "var(--font-headline)", color: "var(--color-primary)" }}
+                >
+                  Latest From The Journal
+                </h2>
+                <div className="w-20 h-1 mt-2" style={{ backgroundColor: "var(--color-warning-orange)" }} />
+                <p className="mt-3 text-sm sm:text-base" style={{ color: "var(--color-on-surface-variant)" }}>
+                  Advice from the yard on choosing, fitting and looking after timber.
+                </p>
+              </div>
+              <Link
+                href="/blog"
+                className="text-sm uppercase font-bold hover:underline shrink-0"
+                style={{ fontFamily: "var(--font-headline)", color: "var(--color-primary)" }}
+              >
+                All articles →
+              </Link>
+            </div>
+            <div className="stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {latestPosts.map((post) => (
+                <BlogCard key={post._id} post={post} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── ENQUIRY FORM ─────────────────────────────────────────────── */}
       <section

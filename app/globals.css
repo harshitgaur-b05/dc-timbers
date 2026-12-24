@@ -127,3 +127,83 @@ body {
   display: inline-block;
   vertical-align: middle;
 }
+
+/* ── Blog article body ───────────────────────────────────────────────────────── */
+.blog-body { font-size: 1.0625rem; line-height: 1.75; color: var(--color-on-surface); overflow-wrap: break-word; }
+.blog-body h2, .blog-body h3, .blog-body h4 {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-primary);
+}
+.blog-body h2 { font-size: 2rem; text-transform: uppercase; margin: 3rem 0 1rem; text-wrap: balance; }
+.blog-body h2::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-bottom: 0.875rem;
+  background: var(--color-warning-orange);
+}
+.blog-body section, .blog-body h2 { scroll-margin-top: 12rem; }
+.blog-body h3 { font-size: 1.5rem; margin: 2rem 0 0.75rem; }
+.blog-body h4 { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; }
+.blog-body p { margin: 0 0 1.25rem; }
+.blog-body ul, .blog-body ol { margin: 0 0 1.25rem; padding-left: 1.5rem; }
+.blog-body ul { list-style: disc; }
+.blog-body ol { list-style: decimal; }
+.blog-body li { margin-bottom: 0.5rem; }
+.blog-body li > ul, .blog-body li > ol { margin: 0.5rem 0 0; }
+.blog-body li::marker { color: var(--color-warning-orange); font-weight: 700; }
+.blog-body a { color: var(--color-secondary); text-decoration: underline; text-underline-offset: 2px; }
+.blog-body a:hover { color: var(--color-warning-orange); }
+.blog-body strong, .blog-body b { font-weight: 700; }
+.blog-body em, .blog-body i { font-style: italic; }
+.blog-body u { text-decoration: underline; }
+.blog-body blockquote { border-left: 4px solid var(--color-warning-orange); padding-left: 1rem; margin: 0 0 1.25rem; }
+.blog-body table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 1.25rem; }
+.blog-body td, .blog-body th { border: 1px solid var(--color-outline-variant); padding: 0.5rem 0.75rem; }
+.blog-body td p { margin: 0; }
+.blog-intro { font-size: 1.25rem; line-height: 1.7; color: var(--color-on-surface-variant); }
+
+/* FAQ accordion */
+.blog-faq { border-top: 1px solid var(--color-outline-variant); }
+.blog-faq:last-of-type { border-bottom: 1px solid var(--color-outline-variant); }
+.blog-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+.blog-faq summary::-webkit-details-marker { display: none; }
+.blog-faq summary h3 { margin: 0; font-size: 1.35rem; }
+.blog-faq summary .material-symbols-outlined { transition: transform 200ms var(--ease-out); }
+.blog-faq[open] summary .material-symbols-outlined { transform: rotate(45deg); }
+.blog-faq > div { padding-bottom: 0.25rem; }
+
+/* ── Motion ─────────────────────────────────────────────────────────────────── */
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+
+.pressable { transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.pressable:active { transform: scale(0.97); }
+
+.blog-card { transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .blog-card:hover { transform: translateY(-4px); box-shadow: 8px 8px 0 0 var(--color-primary); }
+}
+.blog-card:active { transform: scale(0.99); }
+
+/* One short entrance for a row of cards. */
+.stagger > * { animation: rise 300ms var(--ease-out) backwards; }
+.stagger > :nth-child(2) { animation-delay: 50ms; }
+.stagger > :nth-child(3) { animation-delay: 90ms; }
+.stagger > :nth-child(n + 4) { animation-delay: 120ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .stagger > * { animation-name: fade; }
+  .blog-card, .pressable { transition: none; }
+}

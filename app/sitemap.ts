@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { connectDB } from '@/lib/mongodb'
 import Product from '@/models/Product'
 import BlogPost from '@/models/BlogPost'
+import { PUBLISHED } from '@/lib/blog'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.uktimberandfencing.co.uk'
@@ -36,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
 
     // Blog posts
-    const posts = await BlogPost.find({ published: true }, 'slug updatedAt').lean()
+    const posts = await BlogPost.find(PUBLISHED, 'slug updatedAt').lean()
     const blogRoutes = posts.map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
       lastModified: post.updatedAt || new Date(),

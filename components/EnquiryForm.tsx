@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useId, useState } from "react";
 
 const projectTypes = [
   "Select a category...",
@@ -15,9 +15,11 @@ const projectTypes = [
 
 interface EnquiryFormProps {
   productName?: string;
+  compact?: boolean; // tighter layout for the blog pages
 }
 
-export default function EnquiryForm({ productName }: EnquiryFormProps) {
+export default function EnquiryForm({ productName, compact = false }: EnquiryFormProps) {
+  const id = useId();
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -58,7 +60,7 @@ export default function EnquiryForm({ productName }: EnquiryFormProps) {
     }
   };
 
-  const inputClass = "w-full px-4 py-3 border outline-none transition-all text-sm";
+  const inputClass = `w-full border outline-none text-base sm:text-sm ${compact ? "px-3 py-1.5" : "px-4 py-3"}`;
   const inputStyle = {
     backgroundColor: "var(--color-surface)",
     borderColor: "var(--color-outline)",
@@ -75,7 +77,8 @@ export default function EnquiryForm({ productName }: EnquiryFormProps) {
   if (status === "success") {
     return (
       <div
-        className="h-full flex flex-col items-center justify-center gap-4 py-16 text-center"
+        role="status"
+        className={`h-full flex flex-col items-center justify-center gap-4 text-center ${compact ? "py-4" : "py-16"}`}
         style={{ color: "var(--color-primary)" }}
       >
         <span className="material-symbols-outlined text-5xl" style={{ color: "var(--color-warning-orange)" }}>
@@ -103,11 +106,13 @@ export default function EnquiryForm({ productName }: EnquiryFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <form onSubmit={handleSubmit} className={`flex flex-col ${compact ? "gap-2" : "gap-5"}`} noValidate>
+      <div className={`grid grid-cols-1 sm:grid-cols-2 ${compact ? "gap-2" : "gap-4"}`}>
         <div className="flex flex-col gap-1">
-          <label className="uppercase tracking-widest block" style={labelStyle}>Full Name *</label>
+          <label htmlFor={`${id}-name`} className="uppercase tracking-widest block" style={labelStyle}>Full Name *</label>
           <input
+            id={`${id}-name`}
+            autoComplete="name"
             type="text"
             className={`${inputClass} ${focusStyle}`}
             style={inputStyle}
@@ -118,8 +123,10 @@ export default function EnquiryForm({ productName }: EnquiryFormProps) {
           {errors.name && <span className="text-xs" style={{ color: "var(--color-error)" }}>{errors.name}</span>}
         </div>
         <div className="flex flex-col gap-1">
-          <label className="uppercase tracking-widest block" style={labelStyle}>Phone Number *</label>
+          <label htmlFor={`${id}-phone`} className="uppercase tracking-widest block" style={labelStyle}>Phone Number *</label>
           <input
+            id={`${id}-phone`}
+            autoComplete="tel"
             type="tel"
             className={`${inputClass} ${focusStyle}`}
             style={inputStyle}
@@ -131,9 +138,12 @@ export default function EnquiryForm({ productName }: EnquiryFormProps) {
         </div>
       </div>
 
+      <div className={compact ? "grid grid-cols-1 sm:grid-cols-2 gap-2" : "contents"}>
       <div className="flex flex-col gap-1">
-        <label className="uppercase tracking-widest block" style={labelStyle}>Email Address *</label>
+        <label htmlFor={`${id}-email`} className="uppercase tracking-widest block" style={labelStyle}>Email Address *</label>
         <input
+          id={`${id}-email`}
+          autoComplete="email"
           type="email"
           className={`${inputClass} ${focusStyle}`}
           style={inputStyle}
@@ -145,8 +155,9 @@ export default function EnquiryForm({ productName }: EnquiryFormProps) {
       </div>
 
       <div className="flex flex-col gap-1">
-        <label className="uppercase tracking-widest block" style={labelStyle}>Project Type</label>
+        <label htmlFor={`${id}-type`} className="uppercase tracking-widest block" style={labelStyle}>Project Type</label>
         <select
+          id={`${id}-type`}
           className={`${inputClass} ${focusStyle}`}
           style={inputStyle}
           value={form.projectType}
@@ -155,16 +166,18 @@ export default function EnquiryForm({ productName }: EnquiryFormProps) {
           {projectTypes.map((t) => <option key={t}>{t}</option>)}
         </select>
       </div>
+      </div>
 
       <div className="flex flex-col gap-1">
-        <label className="uppercase tracking-widest block" style={labelStyle}>
+        <label htmlFor={`${id}-message`} className="uppercase tracking-widest block" style={labelStyle}>
           Your Requirements *
         </label>
         <textarea
+          id={`${id}-message`}
           className={`${inputClass} ${focusStyle}`}
           style={{ ...inputStyle, resize: "vertical" }}
           placeholder="e.g. 10x 6ft Closeboard panels, 12x 8ft Posts..."
-          rows={4}
+          rows={compact ? 1 : 4}
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
         />
@@ -180,10 +193,10 @@ export default function EnquiryForm({ productName }: EnquiryFormProps) {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full py-4 text-white font-black uppercase tracking-wide border-2 transition-all hover:translate-x-0.5 hover:translate-y-0.5 disabled:opacity-50"
+        className={`pressable w-full text-white font-black uppercase tracking-wide border-2 disabled:opacity-50 ${compact ? "py-2" : "py-4"}`}
         style={{
           fontFamily: "var(--font-headline)",
-          fontSize: "18px",
+          fontSize: compact ? "15px" : "18px",
           backgroundColor: "var(--color-warning-orange)",
           borderColor: "var(--color-primary)",
           boxShadow: "4px 4px 0px 0px rgba(50,34,20,1)",
