@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import ProductCard from "@/components/ProductCard";
+import FilteredProducts from "@/components/FilteredProducts";
 import { connectDB } from "@/lib/mongodb";
 import Product from "@/models/Product";
 
@@ -72,9 +72,6 @@ export default async function CategoryPage({ params }: Params) {
   }
 
   const categoryName = products[0]?.category || category;
-  const subcategories = Array.from(
-    new Set(products.map((p: any) => p.subcategory).filter(Boolean))
-  ) as string[];
 
   return (
     <div className="py-12 px-8 max-w-7xl mx-auto w-full">
@@ -93,24 +90,7 @@ export default async function CategoryPage({ params }: Params) {
         </p>
       </div>
 
-      {subcategories.length > 0 && (
-        <div className="flex flex-wrap gap-2 mb-10 pb-6 border-b" style={{ borderColor: "rgba(128,117,109,0.2)" }}>
-          {subcategories.map((sub) => (
-            <a key={sub} href={`#${sub.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-              className="px-3 py-1 text-xs font-bold uppercase border"
-              style={{ fontFamily: "var(--font-headline)", borderColor: "var(--color-primary)", backgroundColor: "var(--color-surface-container)", color: "var(--color-primary)" }}
-            >
-              {sub}
-            </a>
-          ))}
-        </div>
-      )}
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {products.map((p: any) => (
-          <ProductCard key={p._id} product_name={p.product_name} category={p.category} categorySlug={p.categorySlug} slug={p.slug} description={p.description} image={p.image} variants={p.variants || []} />
-        ))}
-      </div>
+      <FilteredProducts products={products} basePath={`/products/${category}`} />
     </div>
   );
 }

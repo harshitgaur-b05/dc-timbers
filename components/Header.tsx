@@ -35,9 +35,9 @@ const mainNavigation: CategoryNav[] = [
     href: "/products/gates",
     subcategories: [
       { label: "Pedestrian Gates", href: "/products/gates?subcategory=Pedestrian+Gates" },
-      { label: "Driveway & Estate Gates", href: "/products/gates?subcategory=Driveway+%26+Estate+Gates" },
+      { label: "Driveway & Estate Gates", href: "/products/gates?subcategory=Driveway+Gates" },
       { label: "Field Gates", href: "/products/gates?subcategory=Field+Gates" },
-      { label: "Gate Posts & Ironmongery", href: "/products/gates?subcategory=Gate+Posts+%26+Ironmongery" },
+      { label: "Gate Posts & Wall Plates", href: "/products/gates?subcategory=Gate+Posts+%26+Wall+Plates" },
     ],
   },
   {
@@ -74,7 +74,7 @@ const mainNavigation: CategoryNav[] = [
     label: "Accessories",
     href: "/products/accessories",
     subcategories: [
-      { label: "Fixings & Fasteners", href: "/products/accessories?subcategory=Fixings+%26+Fasteners" },
+      { label: "Fixings & Fasteners", href: "/products/accessories?subcategory=Fixings" },
       { label: "Preservatives & Stains", href: "/products/accessories?subcategory=Preservatives" },
       { label: "Tools & Hardware", href: "/products/accessories?subcategory=Tools" },
       { label: "Security & Locks", href: "/products/accessories?subcategory=Locks" },
