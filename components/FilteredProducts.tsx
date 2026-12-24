@@ -53,10 +53,15 @@ function View({ products, basePath, selected }: Props & { selected: string }) {
   }
 
   const chip = (label: string, href: string, active: boolean) => (
-    <Link
+    <a
       key={href}
       href={href}
-      scroll={false}
+      // Only the filter changes, so update the URL without reloading the page
+      onClick={(e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        window.history.pushState(null, "", href);
+      }}
       aria-current={active ? "page" : undefined}
       className="px-3 py-1 text-xs font-bold uppercase border"
       style={{
@@ -67,7 +72,7 @@ function View({ products, basePath, selected }: Props & { selected: string }) {
       }}
     >
       {label}
-    </Link>
+    </a>
   );
 
   return (
