@@ -6,17 +6,7 @@ import { connectDB } from "@/lib/mongodb";
 import Product from "@/models/Product";
 
 type Params = { params: Promise<{ category: string }> };
-
-export async function generateStaticParams() {
-  try {
-    const conn = await connectDB();
-    if (!conn) return [];
-    const categories = await Product.distinct("categorySlug");
-    return categories.map((category) => ({ category }));
-  } catch {
-    return [];
-  }
-}
+type PageProps = Params & { searchParams: Promise<{ subcategory?: string | string[] }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { category } = await params;
@@ -36,10 +26,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-export const revalidate = 3600;
-
-export default async function CategoryPage({ params }: Params) {
+export default async function CategoryPage({ params, searchParams }: PageProps) {
   const { category } = await params;
+  const { subcategory } = await searchParams;
   let products: any[] = [];
 
   try {
@@ -90,7 +79,7 @@ export default async function CategoryPage({ params }: Params) {
         </p>
       </div>
 
-      <FilteredProducts products={products} basePath={`/products/${category}`} />
+      <FilteredProducts products={products} selected={subcategory} basePath={`/products/${category}`} />
     </div>
   );
 }

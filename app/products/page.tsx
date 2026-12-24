@@ -10,9 +10,10 @@ export const metadata: Metadata = {
     "Browse our complete inventory of fencing, gates, decking, timber, and garden landscaping products.",
 };
 
-export const revalidate = 3600;
+type PageProps = { searchParams: Promise<{ category?: string | string[] }> };
 
-export default async function ProductsPage() {
+export default async function ProductsPage({ searchParams }: PageProps) {
+  const { category } = await searchParams;
   let products: any[] = [];
   try {
     const conn = await connectDB();
@@ -125,7 +126,7 @@ export default async function ProductsPage() {
           </Link>
         </div>
       ) : (
-        <FilteredProducts products={products} />
+        <FilteredProducts products={products} selected={category} />
       )}
     </div>
   );

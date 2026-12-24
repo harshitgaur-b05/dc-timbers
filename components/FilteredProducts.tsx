@@ -1,8 +1,4 @@
-"use client";
-
-import { Suspense } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
 
 // Different spellings saved on products that mean the same subcategory
@@ -16,26 +12,14 @@ const toKey = (value: string) => {
 
 interface Props {
   products: any[];
+  /** Value of ?subcategory= or ?category= in the URL */
+  selected?: string | string[];
   /** Set on a category page to show its subcategory buttons */
   basePath?: string;
 }
 
-export default function FilteredProducts(props: Props) {
-  // useSearchParams needs a Suspense boundary on statically rendered pages
-  return (
-    <Suspense fallback={<View {...props} selected="" />}>
-      <FromUrl {...props} />
-    </Suspense>
-  );
-}
-
-function FromUrl(props: Props) {
-  const searchParams = useSearchParams();
-  const selected = searchParams.get(props.basePath ? "subcategory" : "category") || "";
-  return <View {...props} selected={selected} />;
-}
-
-function View({ products, basePath, selected }: Props & { selected: string }) {
+export default function FilteredProducts({ products, basePath, selected: param }: Props) {
+  const selected = typeof param === "string" ? param : "";
   const field = basePath ? "subcategory" : "category";
   const selectedKey = toKey(selected);
   const visible = selected
@@ -53,15 +37,10 @@ function View({ products, basePath, selected }: Props & { selected: string }) {
   }
 
   const chip = (label: string, href: string, active: boolean) => (
-    <a
+    <Link
       key={href}
       href={href}
-      // Only the filter changes, so update the URL without reloading the page
-      onClick={(e) => {
-        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-        e.preventDefault();
-        window.history.pushState(null, "", href);
-      }}
+      scroll={false}
       aria-current={active ? "page" : undefined}
       className="px-3 py-1 text-xs font-bold uppercase border"
       style={{
@@ -72,7 +51,7 @@ function View({ products, basePath, selected }: Props & { selected: string }) {
       }}
     >
       {label}
-    </a>
+    </Link>
   );
 
   return (
