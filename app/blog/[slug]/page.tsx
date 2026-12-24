@@ -70,13 +70,16 @@ function JsonLd({ data }: { data: object }) {
 function Figure({ image, fallbackAlt, hero = false }: { image: BlogImage; fallbackAlt: string; hero?: boolean }) {
   if (!image.url) return null;
   return (
-    <figure className="relative aspect-[16/9] my-6 border-2 overflow-hidden" style={{ borderColor: "var(--color-primary)" }}>
+    // The whole photo is shown: portrait and landscape uploads keep their own shape
+    <figure className="my-6">
       <Image
         src={image.url}
         alt={image.alt || fallbackAlt}
-        fill
+        width={1600}
+        height={900}
         sizes="(max-width: 1024px) 100vw, 66vw"
-        className="object-cover"
+        className="mx-auto block h-auto w-auto max-w-full max-h-[640px] border-2"
+        style={{ borderColor: "var(--color-primary)" }}
         loading={hero ? "eager" : "lazy"}
         fetchPriority={hero ? "high" : "auto"}
       />

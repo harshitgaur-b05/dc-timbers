@@ -7,6 +7,11 @@ const headline = { fontFamily: "var(--font-headline)" };
 const mono = { fontFamily: "var(--font-mono)" };
 
 export default function BlogCard({ post }: { post: Blog }) {
+  // With no hero image, use the first photo from inside the article
+  const image = post.heroImage.url
+    ? post.heroImage
+    : post.sections.flatMap((s) => [s.image, ...s.subsections.map((sub) => sub.image)]).find((i) => i.url);
+
   return (
     <Link
       href={`/blog/${post.slug}`}
@@ -14,10 +19,10 @@ export default function BlogCard({ post }: { post: Blog }) {
       style={{ backgroundColor: "var(--color-surface)", borderColor: "var(--color-primary)" }}
     >
       <div className="aspect-[16/10] border-b-2 relative overflow-hidden" style={{ borderColor: "var(--color-primary)" }}>
-        {post.heroImage.url ? (
+        {image ? (
           <Image
-            src={post.heroImage.url}
-            alt={post.heroImage.alt || post.title}
+            src={image.url}
+            alt={image.alt || post.title}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105 motion-reduce:transition-none"
